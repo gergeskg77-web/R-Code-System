@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تسجيل الدخول - جامعة أسيوط الجديدة التكنولوجية</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <style>
+    .login-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: linear-gradient(to bottom right, #eff6ff, #e0e7ff);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 28rem;
+      padding: 2rem;
+      background: white;
+      border-radius: 1.5rem;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+                  0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    body.dark .login-container {
+      background: linear-gradient(to bottom right, #0f172a, #1e1b4b);
+    }
+
+    body.dark .login-card {
+      background: var(--card-bg-dark);
+      border: 1px solid var(--border-dark);
+    }
+
+    .error-box {
+      margin-bottom: 1rem;
+      padding: 0.75rem;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 0.5rem;
+      color: #b91c1c;
+      font-size: 0.875rem;
+    }
+
+    body.dark .error-box {
+      background: rgba(127, 29, 29, 0.2);
+      border-color: rgba(153, 27, 27, 0.5);
+      color: #fca5a5;
+    }
+  </style>
+</head>
+
+<body class="theme-transitioning">
+
+  <!-- كود عرض رسائل الـ Flash في صفحة اللوجين -->
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="flash-messages">
+      {% for message in messages %}
+        <div style="color: white; background-color: #dc3545; padding: 12px; margin-bottom: 15px; border-radius: 4px; text-align: center;">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+<div class="login-container">
+  <div class="login-card">
+
+    <!-- Header -->
+    <div style="text-align: center; margin-bottom: 2.5rem;">
+      <img src="{{ url_for('static', filename='public/logo.jpg') }}" style="width: 100px; height: 100px; border-radius: 50%; margin-bottom: 1rem;">
+      <h1 style="font-size: 2rem; font-weight: 900; background: linear-gradient(to right, #2563eb, #4f46e5); -webkit-background-clip: text; color: transparent;">
+        جامعة أسيوط الجديدة التكنولوجية
+      </h1>
+      <p style="opacity: 0.7;">New Assiut Technological University</p>
+    </div>
+
+    <!-- Flask Errors -->
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="error-box">
+          {{ messages[0] }}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <!-- Form -->
+    <form method="POST" style="display: flex; flex-direction: column; gap: 1rem;">
+      {{ form.hidden_tag() }}
+
+      <!-- Full Name -->
+      <div>
+        <label style="margin-bottom: 0.5rem;">الاسم الكامل</label>
+        <div style="position: relative;">
+          {{ form.FallName(class="input", style="padding-right: 2.5rem; height: 3rem;", placeholder="أدخل اسمك كما سجلت") }}
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div>
+        <label style="margin-bottom: 0.5rem;">كلمة المرور</label>
+        <div style="position: relative;">
+          {{ form.Password(id="password", class="input", style="padding-right: 2.5rem; padding-left: 2.5rem; height: 3rem;", placeholder="أدخل كلمة المرور") }}
+
+          <button type="button" id="toggle-password" style="position: absolute; left: 0.75rem; top: 0.875rem; border: none; background: none; cursor: pointer;">
+            👁
+          </button>
+        </div>
+      </div>
+
+      <!-- Remember -->
+      <div style="display: flex; gap: 0.5rem;">
+        <input type="checkbox" checked>
+        <label>تذكرني</label>
+      </div>
+
+      <!-- Submit -->
+      {{ form.Login(class="btn btn-blue w-full", style="height: 3.5rem; border-radius: 1rem; font-weight: 900; font-size: 1.125rem;") }}
+
+    </form>
+
+  </div>
+</div>
+
+<!-- <script>
+  const togglePassword = document.getElementById('toggle-password');
+  const passwordInput = document.getElementById('password');
+
+  togglePassword.addEventListener('click', () => {
+    const type = passwordInput.type === 'password' ? 'text' : 'password';
+    passwordInput.type = type;
+  });
+</script> -->
+
+</body>
+</html>
